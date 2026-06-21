@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>$(business_name) — Conexión WiFi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --brand: #4f46e5;
+      --brand-soft: rgba(79, 70, 229, 0.1);
+      --brand-border: rgba(79, 70, 229, 0.2);
+      --brand-gradient: linear-gradient(135deg, var(--brand), #6366f1);
+      --white: #ffffff;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-400: #94a3b8;
+      --gray-600: #475569;
+      --gray-900: #0f172a;
+      --green: #10b981;
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--gray-50);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: var(--gray-900);
+      overflow-x: hidden;
+    }
+
+    /* PREMIUM HEADER / CARRUSEL */
+    .header-media {
+      width: 100%;
+      height: 260px;
+      position: relative;
+      background: var(--gray-900);
+      overflow: hidden;
+    }
+
+    .carousel-container {
+      width: 100%;
+      height: 100%;
+    }
+
+    .carousel-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .carousel-slide img,
+    .carousel-slide video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .carousel-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.6));
+    }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.4);
+      transition: all 0.3s;
+    }
+
+    .dot.active {
+      width: 24px;
+      background: var(--white);
+    }
+
+    /* MAIN CONTENT */
+    main {
+      width: 100%;
+      max-width: 480px;
+      background: var(--white);
+      border-radius: 32px 32px 0 0;
+      margin-top: -30px;
+      padding: 32px 24px 48px;
+      position: relative;
+      z-index: 20;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.08);
+      flex: 1;
+    }
+
+    .brand-section {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .logo-container {
+      width: 80px;
+      height: 80px;
+      background: var(--white);
+      border-radius: 20px;
+      margin: -72px auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      padding: 12px;
+    }
+
+    .logo-container img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .wifi-pulse {
+      font-size: 32px;
+      color: var(--brand);
+      animation: pulse-wifi 2s infinite;
+    }
+
+    @keyframes pulse-wifi {
+      0% {
+        opacity: 0.5;
+        transform: scale(0.9);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.1);
+      }
+
+      100% {
+        opacity: 0.5;
+        transform: scale(0.9);
+      }
+    }
+
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+      color: var(--gray-900);
+    }
+
+    .welcome-text {
+      font-size: 15px;
+      color: var(--gray-600);
+      line-height: 1.6;
+      max-width: 80%;
+      margin: 0 auto;
+    }
+
+    /* PROMO BANNER */
+    .gift-banner {
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      animation: slide-in 0.6s ease-out;
+    }
+
+    @keyframes slide-in {
+      from {
+        transform: translateY(20px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .gift-icon {
+      font-size: 24px;
+      background: var(--white);
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .gift-text strong {
+      display: block;
+      font-size: 15px;
+      color: var(--brand);
+    }
+
+    .gift-text span {
+      font-size: 13px;
+      color: var(--gray-600);
+    }
+
+    /* TABS */
+    .tabs-nav {
+      display: flex;
+      background: var(--gray-100);
+      padding: 6px;
+      border-radius: 16px;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gray-400);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--white);
+      color: var(--brand);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .tab-pane {
+      display: none;
+      animation: fade-in 0.4s ease;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    @keyframes fade-in {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* INPUTS & BUTTONS */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--gray-600);
+    }
+
+    input {
+      width: 100%;
+      padding: 16px;
+      border-radius: 16px;
+      border: 2px solid var(--gray-100);
+      background: var(--gray-50);
+      font-size: 15px;
+      font-weight: 500;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--brand);
+      background: var(--white);
+      box-shadow: 0 0 0 4px var(--brand-soft);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 18px;
+      border-radius: 18px;
+      font-size: 16px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--brand-gradient);
+      color: white;
+      box-shadow: 0 8px 25px var(--brand-soft);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      border: 2px solid var(--gray-100);
+      color: var(--gray-900);
+    }
+
+    .btn-whatsapp {
+      background: #25d366;
+      color: white;
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.2);
+    }
+
+    /* REDIRECT SECTION */
+    .redirect-card {
+      margin-top: 32px;
+      padding: 24px;
+      background: linear-gradient(135deg, var(--brand-soft) 0%, rgba(99,102,241,0.05) 100%);
+      border: 1.5px solid var(--brand-border);
+      border-radius: 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .redirect-card::before {
+      content: '';
+      position: absolute;
+      top: -30px;
+      right: -30px;
+      width: 100px;
+      height: 100px;
+      background: var(--brand-soft);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .redirect-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--gray-900);
+    }
+
+    .redirect-card p {
+      font-size: 13px;
+      color: var(--gray-600);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .btn-web {
+      background: var(--white);
+      border: 2px solid var(--brand-border);
+      color: var(--brand);
+      font-weight: 800;
+      box-shadow: 0 4px 16px var(--brand-soft);
+    }
+
+    .btn-web:hover {
+      background: var(--brand-soft);
+    }
+
+    /* PLAN CARDS */
+    .plan-item {
+      background: var(--white);
+      border: 2px solid var(--gray-100);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .plan-item.selected {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .plan-icon {
+      font-size: 24px;
+    }
+
+    .plan-details {
+      flex: 1;
+    }
+
+    .plan-title {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .plan-sub {
+      font-size: 12px;
+      color: var(--gray-600);
+    }
+
+    .plan-price {
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--brand);
+    }
+
+    /* ACCESS SECTIONS */
+    .access-section {
+      background: var(--gray-50);
+      border: 2px solid var(--gray-100);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .free-section {
+      background: rgba(16,185,129,0.04);
+      border-color: rgba(16,185,129,0.2);
+    }
+
+    .access-section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .access-badge {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .paid-badge {
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    .free-badge {
+      background: rgba(16,185,129,0.12);
+      color: var(--green);
+    }
+
+    .access-badge-sub {
+      font-size: 12px;
+      color: var(--gray-400);
+      font-weight: 500;
+    }
+
+    /* BYPASS SECTION */
+    #bypassSection {
+      margin-top: 32px;
+      padding: 20px;
+      border: 2px dashed var(--gray-100);
+      border-radius: 20px;
+      text-align: center;
+    }
+
+    .bypass-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gray-400);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .bypass-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .bypass-link {
+      padding: 8px 16px;
+      background: var(--white);
+      border: 1px solid var(--gray-100);
+      border-radius: 12px;
+      font-size: 13px;
+      color: var(--gray-600);
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 32px;
+      text-align: center;
+    }
+
+    .tos {
+      font-size: 11px;
+      color: var(--gray-400);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .powered {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--gray-400);
+      letter-spacing: 1px;
+    }
+
+    .powered a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .powered a:hover {
+      color: var(--brand);
+    }
+
+    /* LOADING OVERLAY */
+    .loader {
+      position: fixed;
+      inset: 0;
+      background: var(--white);
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid var(--brand-soft);
+      border-top-color: var(--brand);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* UTILS / INITIAL HIDE */
+    .initial-hide {
+      display: none;
+    }
+
+    .free-separator {
+      text-align: center;
+      padding: 24px 0;
+      color: var(--gray-400);
+      font-weight: 700;
+      font-size: 12px;
+      display: none;
+    }
+
+    /* MODAL & SOCIAL */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal.active {
+      display: flex;
+      animation: fade-in 0.3s ease;
+    }
+    .modal-content {
+      background: var(--white);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 400px;
+      max-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .modal-header {
+      padding: 20px;
+      border-bottom: 1px solid var(--gray-100);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-header h2 {
+      font-size: 18px;
+      margin: 0;
+    }
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: var(--gray-400);
+    }
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--gray-600);
+      white-space: pre-wrap;
+    }
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .social-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      color: var(--brand);
+      text-decoration: none;
+      font-weight: bold;
+      border: 1px solid var(--gray-100);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="loader" id="globalLoader">
+    <div class="spinner"></div>
+  </div>
+
+  <header class="header-media">
+    <div class="carousel-container">
+      <div class="carousel-track" id="carouselTrack">
+        <div class="carousel-slide" id="defaultSlide">
+          <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1200&q=80"
+            alt="WiFi">
+          <div class="carousel-overlay"></div>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-dots" id="carouselDots"></div>
+  </header>
+
+  <main>
+    <div class="brand-section">
+      <div class="logo-container">
+        <img id="logoImg" src="$(logo_url)" alt="Logo" onerror="handleLogoError()">
+        <div id="wifiIcon" class="wifi-pulse initial-hide">📶</div>
+      </div>
+      <h1 id="businessName">$(business_name)</h1>
+      <p class="welcome-text">$(welcome_message)</p>
+    </div>
+
+    <div id="freeBanner" class="gift-banner initial-hide">
+      <div class="gift-icon">🎁</div>
+      <div class="gift-text">
+        <strong id="freeText">$(free_minutes) min GRATIS</strong>
+        <span>Disfruta de una prueba sin costo</span>
+      </div>
+    </div>
+
+    <div class="tabs-nav">
+      <button class="tab-btn active" onclick="switchTab('auth')">Acceso</button>
+      <button class="tab-btn initial-hide" id="planTabLink" onclick="switchTab('plans')">Tienda</button>
+    </div>
+
+    <!-- AUTH TAB -->
+    <div id="authTab" class="tab-pane active">
+
+      <!-- CON CODIGO (pagado) -->
+      <div class="access-section">
+        <div class="access-section-header">
+          <span class="access-badge paid-badge">🎫 CON CÓDIGO</span>
+          <span class="access-badge-sub">Si ya tienes un plan</span>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <input type="text" id="voucherInput" placeholder="Ingresa tu código aquí..."
+            style="text-align:center; letter-spacing:2px; font-size:17px; font-weight:700;">
+        </div>
+        <button class="btn btn-primary" onclick="connectVoucher()">
+          ⚡ CONECTAR AHORA
+        </button>
+      </div>
+
+      <!-- SEPARADOR -->
+      <div id="freeSeparator" class="free-separator">──── TAMBIÉN PUEDES ────</div>
+
+      <!-- OPCIONES GRATIS -->
+      <div id="freeSections" style="display:none;">
+        <div class="access-section free-section">
+          <div class="access-section-header">
+            <span class="access-badge free-badge">🎁 GRATIS</span>
+            <span class="access-badge-sub">Por tiempo limitado</span>
+          </div>
+
+          <div id="whatsappSection" style="display:none;">
+            <button class="btn btn-whatsapp" onclick="connectWhatsApp()">
+              <svg width="22" height="22" fill="white" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+              </svg>
+              ACTIVAR POR WHATSAPP
+            </button>
+          </div>
+
+          <div id="emailSection" style="display:none;">
+            <div class="form-group">
+              <label class="label">Correo Electrónico</label>
+              <input type="email" id="emailInput" placeholder="ejemplo@correo.com">
+            </div>
+            <button class="btn btn-primary" onclick="connectEmail()">🎁 OBTENER GRATIS</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div id="plansTab" class="tab-pane">
+      <div id="plansList"></div>
+      <button class="btn btn-primary" id="buyBtn" onclick="buySelectedPlan()">COMPRAR AHORA</button>
+    </div>
+
+    <div id="embeddedRadioSection" class="redirect-card" style="margin-top: 16px;">
+      <h3>📻 Radio en Vivo</h3>
+      <div style="border-radius: 12px; overflow: hidden; margin-top: 12px;">
+        <iframe src="https://cp.usastreams.com/pr2g/APPlayerRadioHTML5.aspx?stream=https://stream.zeno.fm/e88kd1t8my8tv&fondo=07&formato=mp3&color=4&titulo=3&autoStart=1&vol=7&tipo=13&nombre=musicacampesina.com&imagen=https://zeno.fm/_ipx/w_1024/https://images.zeno.fm/bWPZJLd1yZZWukuPzlBt3ue6fmUspemzGvKCjElNw3A/rs:fill:2048:512/g:ce:0:0/aHR0cHM6Ly9wcm94eS56ZW5vLmZtL2NvbnRlbnQvc3RhdGlvbnMvZTg0MTIyN2EtYzllMS00NWQwLWE0YmItNWQ0MzNmMzU3ZDE0L21pY3Jvc2l0ZS9iYWNrZ3JvdW5kX2ltYWdlLz91PTE3MTUyOTMwNjEwMDA.webp" width="100%" height="130" frameborder="0" scrolling="no"></iframe>
+      </div>
+    </div>
+
+    <div id="redirectPromo" class="redirect-card initial-hide" style="margin-top: 16px;">
+      <h3>🌐 Visita Nuestro Sitio Web</h3>
+      <p>Conoce más de nosotros y accede a contenido exclusivo <strong>GRATIS</strong> sin iniciar sesión.</p>
+      <a id="redirectBtn" class="btn btn-web" href="#" onclick="visitWebsite(); return false;">
+        IR A LA PÁGINA WEB
+      </a>
+    </div>
+
+    <div id="bypassSection" class="initial-hide">
+      <div class="bypass-title">Acceso Directo Sin Login</div>
+      <div class="bypass-links" id="bypassLinks"></div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="social-links" id="socialLinks" style="display:none;"></div>
+    <p class="tos">
+      <a href="#" onclick="showModal('tosModal'); return false;" style="color:var(--gray-400); text-decoration:none;">Términos y Condiciones</a>
+      &nbsp;|&nbsp;
+      <a href="#" onclick="showModal('privacyModal'); return false;" style="color:var(--gray-400); text-decoration:none;">Privacidad</a>
+    </p>
+    <p class="powered"><a href="https://slategray-crocodile-547045.hostingersite.com" target="_blank">MANAGER WISP V1.2 — POWERED BY STA</a></p>
+  </footer>
+
+  <!-- Modals -->
+  <div id="tosModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Términos de Servicio</h2>
+        <button class="modal-close" onclick="hideModal('tosModal')">&times;</button>
+      </div>
+      <div class="modal-body" id="tosBody"></div>
+    </div>
+  </div>
+
+  <div id="privacyModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Privacidad</h2>
+        <button class="modal-close" onclick="hideModal('privacyModal')">&times;</button>
+      </div>
+      <div class="modal-body" id="privacyBody"></div>
+    </div>
+  </div>
+
+  <!-- PROMOTIONAL POPUP MODAL -->
+  <div id="promoPopupModal" class="modal">
+    <div class="modal-content" style="max-width: 440px; border-radius: 28px; overflow: hidden; position: relative; border: none; background: white;">
+      <button onclick="hideModal('promoPopupModal')" style="position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: 50%; border: none; background: rgba(0,0,0,0.5); color: white; font-size: 22px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10;">&times;</button>
+      
+      <div id="promoImageContainer" style="width: 100%; display: none;">
+        <img id="promoImg" src="" style="width: 100%; height: 220px; object-fit: cover;">
+      </div>
+      
+      <div style="padding: 28px; text-align: center;">
+        <h2 id="promoTitle" style="font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 800; color: var(--gray-900); margin-bottom: 12px;"></h2>
+        <p id="promoMessage" style="font-size: 14px; color: var(--gray-600); line-height: 1.6; white-space: pre-wrap; margin-bottom: 24px;"></p>
+        <button class="btn btn-primary" onclick="hideModal('promoPopupModal')">ENTENDIDO</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      businessName: "$(business_name)",
+      primaryColor: "$(primary_color)",
+      logoUrl: "$(logo_url)",
+      freeEnabled: $(free_access_enabled),
+      freeMinutes: $(free_minutes),
+      authMethod: "$(auth_method)",
+      whatsappNumber: "$(whatsapp_number)",
+      showPlans: $(show_plans),
+      enableRedirect: $(enable_redirect_web),
+      redirectUrl: "$(redirect_web_url)",
+      bypassEnabled: $(bypass_hotspot),
+      bypassUrls: "$(bypass_urls)",
+      adItems: $(ad_items_json),
+      plans: $(plans_json),
+      loginUrl: "$(link-login-only)",
+      termsOfService: $(terms_of_service),
+      privacyPolicy: $(privacy_policy),
+      facebookUrl: "$(facebook_url)",
+      instagramUrl: "$(instagram_url)",
+      tiktokUrl: "$(tiktok_url)",
+      backgroundType: "$(background_type)",
+      backgroundColor: "$(background_color)",
+      backgroundGradient: "$(background_gradient)",
+      promoPopupEnabled: $(promo_popup_enabled),
+      promoPopupTitle: "$(promo_popup_title)",
+      promoPopupMessage: $(promo_popup_message),
+      promoPopupImageUrl: "$(promo_popup_image_url)",
+      errorMsg: "$(error)",
+      currencySymbol: "$(currency_symbol)",
+      currencyCode: "$(currency_code)"
+    };
+
+    let selectedPlanId = null;
+    let currentSlide = 0;
+
+    function handleLogoError() {
+      document.getElementById('logoImg').style.display = 'none';
+      document.getElementById('wifiIcon').style.display = 'block';
+    }
+
+    function init() {
+      // Show login errors if MikroTik returned any
+      if (CONFIG.errorMsg && CONFIG.errorMsg.trim() !== '' && !CONFIG.errorMsg.includes('$(error)')) {
+        let msg = CONFIG.errorMsg.toLowerCase();
+        let translatedMsg = CONFIG.errorMsg; // Default to original
+        
+        if (msg.includes('uptime limit reached') || msg.includes('session limit reached')) {
+          translatedMsg = 'Tu tiempo se ha agotado. Debes adquirir un nuevo plan.';
+        } else if (msg.includes('invalid username or password') || msg.includes('invalid password')) {
+          translatedMsg = 'El código ingresado es incorrecto, ya expiró o no existe.';
+        } else if (msg.includes('simultaneous session limit reached') || msg.includes('no more sessions are allowed')) {
+          translatedMsg = 'Este código ya está siendo usado en otro dispositivo.';
+        } else if (msg.includes('not found')) {
+          translatedMsg = 'Código no encontrado.';
+        } else if (msg.includes('download limit reached') || msg.includes('traffic limit reached')) {
+          translatedMsg = 'Has consumido todos los megas de tu plan.';
+        }
+        
+        setTimeout(() => alert('⚠️ Atención:\n' + translatedMsg), 600);
+      }
+
+      // Set dynamic brand colors from CONFIG
+      const root = document.documentElement;
+      const brand = CONFIG.primaryColor;
+      root.style.setProperty('--brand', brand);
+      root.style.setProperty('--brand-soft', brand + '22');
+      root.style.setProperty('--brand-border', brand + '44');
+      root.style.setProperty('--brand-gradient', `linear-gradient(135deg, ${brand}, #4f46e5)`);
+
+      // Apply background
+      if (CONFIG.backgroundType === 'gradient') {
+        const colors = (CONFIG.backgroundGradient || '').split(',').map(c => c.trim());
+        if (colors.length > 0) {
+          const gradient = `linear-gradient(135deg, ${colors[0]}, ${colors[1] || colors[0]})`;
+          document.body.style.background = gradient;
+        }
+      } else if (CONFIG.backgroundType === 'solid') {
+        document.body.style.background = CONFIG.backgroundColor || '#f8fafc';
+      }
+
+      // Modals text
+      document.getElementById('tosBody').textContent = CONFIG.termsOfService || 'No hay términos definidos.';
+      document.getElementById('privacyBody').textContent = CONFIG.privacyPolicy || 'No hay política de privacidad definida.';
+
+      // Social links
+      const socialContainer = document.getElementById('socialLinks');
+      let hasSocial = false;
+      if (CONFIG.facebookUrl) { socialContainer.innerHTML += `<a href="${CONFIG.facebookUrl}" target="_blank" class="social-btn">FB</a>`; hasSocial = true; }
+      if (CONFIG.instagramUrl) { socialContainer.innerHTML += `<a href="${CONFIG.instagramUrl}" target="_blank" class="social-btn">IG</a>`; hasSocial = true; }
+      if (CONFIG.tiktokUrl) { socialContainer.innerHTML += `<a href="${CONFIG.tiktokUrl}" target="_blank" class="social-btn">TK</a>`; hasSocial = true; }
+      if (hasSocial) socialContainer.style.display = 'flex';
+
+      if (CONFIG.freeEnabled) {
+        document.getElementById('freeSeparator').style.display = 'block';
+        document.getElementById('freeSections').style.display = 'block';
+        if (CONFIG.authMethod === 'whatsapp') {
+          document.getElementById('whatsappSection').style.display = 'block';
+        } else {
+          document.getElementById('emailSection').style.display = 'block';
+        }
+      }
+
+      if (CONFIG.showPlans) {
+        document.getElementById('planTabLink').style.display = 'block';
+        renderPlans();
+      }
+
+      if (CONFIG.enableRedirect && CONFIG.redirectUrl && CONFIG.redirectUrl.trim() !== '') {
+        document.getElementById('redirectPromo').style.display = 'block';
+      }
+
+      if (CONFIG.bypassEnabled && CONFIG.bypassUrls.trim()) {
+        document.getElementById('bypassSection').style.display = 'block';
+        const container = document.getElementById('bypassLinks');
+        CONFIG.bypassUrls.split('\n').filter(l => l.trim()).forEach(link => {
+          const a = document.createElement('a');
+          a.className = 'bypass-link';
+          a.textContent = link.trim();
+          a.href = link.includes('://') ? link.trim() : 'http://' + link.trim();
+          a.target = '_blank';
+          container.appendChild(a);
+        });
+      }
+
+      // Show Promo Popup if enabled
+      if (CONFIG.promoPopupEnabled) {
+        document.getElementById('promoTitle').textContent = CONFIG.promoPopupTitle || '¡Promoción Especial!';
+        document.getElementById('promoMessage').textContent = CONFIG.promoPopupMessage || '';
+        if (CONFIG.promoPopupImageUrl && CONFIG.promoPopupImageUrl.trim() !== '') {
+          document.getElementById('promoImg').src = CONFIG.promoPopupImageUrl;
+          document.getElementById('promoImageContainer').style.display = 'block';
+        }
+        setTimeout(() => {
+          showModal('promoPopupModal');
+        }, 1200);
+      }
+
+      renderAds();
+      autoLoginCheck();
+    }
+
+    function renderAds() {
+      const track = document.getElementById('carouselTrack');
+      const dots = document.getElementById('carouselDots');
+      if (!CONFIG.adItems || CONFIG.adItems.length === 0) return;
+
+      track.innerHTML = '';
+      CONFIG.adItems.forEach((ad, i) => {
+        const slide = document.createElement('div');
+        slide.className = 'carousel-slide';
+        const media = ad.type === 'video'
+          ? `<video src="${ad.url}" autoplay muted loop playsinline></video>`
+          : `<img src="${ad.url}" alt="Ad">`;
+
+        slide.innerHTML = (ad.link ? `<a href="${ad.link}" target="_blank">` : '') +
+          media + '<div class="carousel-overlay"></div>' +
+          (ad.link ? `</a>` : '');
+        track.appendChild(slide);
+
+        const dot = document.createElement('div');
+        dot.className = 'dot' + (i === 0 ? ' active' : '');
+        dot.onclick = () => showSlide(i);
+        dots.appendChild(dot);
+      });
+
+      if (CONFIG.adItems.length > 1) {
+        setInterval(() => showSlide((currentSlide + 1) % CONFIG.adItems.length), 5000);
+      }
+    }
+
+    function showSlide(idx) {
+      currentSlide = idx;
+      document.getElementById('carouselTrack').style.transform = `translateX(-${idx * 100}%)`;
+      document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+    }
+
+    function switchTab(target) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+
+      if (target === 'auth') {
+        document.querySelector('.tab-btn:first-child').classList.add('active');
+        document.getElementById('authTab').classList.add('active');
+      } else {
+        document.getElementById('planTabLink').classList.add('active');
+        document.getElementById('plansTab').classList.add('active');
+      }
+    }
+
+    function renderPlans() {
+      const list = document.getElementById('plansList');
+      if (!CONFIG.plans || CONFIG.plans.length === 0) {
+        list.innerHTML = '<p style="text-align:center; color:var(--gray-400); font-size:13px">No hay planes disponibles por ahora.</p>';
+        return;
+      }
+      CONFIG.plans.forEach(plan => {
+        const hours = plan.duration_hours || 1;
+        const duration = hours < 24 ? hours + 'h' : Math.round(hours / 24) + 'd';
+        const div = document.createElement('div');
+        div.className = 'plan-item';
+        div.onclick = () => selectPlan(plan.id, div);
+        div.innerHTML = `
+      <div class="plan-icon">🛸</div>
+      <div class="plan-details">
+        <div class="plan-title">${plan.name}</div>
+        <div class="plan-sub">Límite: ${plan.speed_limit || 'Velocidad Máxima'} • ${duration}</div>
+      </div>
+      <div class="plan-price">${CONFIG.currencySymbol === CONFIG.currencyCode || CONFIG.currencyCode === 'USD' ? CONFIG.currencySymbol : CONFIG.currencySymbol}${plan.price} ${CONFIG.currencyCode !== 'USD' && !CONFIG.currencySymbol.includes(CONFIG.currencyCode) ? CONFIG.currencyCode : ''}</div>
+    `;
+        list.appendChild(div);
+      });
+    }
+
+    function selectPlan(id, el) {
+      selectedPlanId = id;
+      document.querySelectorAll('.plan-item').forEach(i => i.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    function showLoader() { document.getElementById('globalLoader').style.display = 'flex'; }
+
+    function connectVoucher() {
+      const pin = document.getElementById('voucherInput').value.trim();
+      if (!pin) return alert('Por favor ingresa tu pin');
+      showLoader();
+      document.location = CONFIG.loginUrl + '?username=' + encodeURIComponent(pin) + '&password=' + encodeURIComponent(pin);
+    }
+
+    function connectWhatsApp() {
+      var number = CONFIG.whatsappNumber.replace(/[^0-9]/g, '');
+      var msg = encodeURIComponent('Hola! Quiero activar mis ' + CONFIG.freeMinutes + ' minutos GRATIS en ' + CONFIG.businessName);
+
+      // Usar URI scheme whatsapp:// que abre la app DIRECTAMENTE
+      // sin necesitar internet (funciona si WhatsApp está instalado)
+      var waUri = 'whatsapp://send?phone=' + number + '&text=' + msg;
+      window.location.href = waUri;
+
+      // Después de abrir WhatsApp, autenticar como guest en el hotspot
+      // para que cuando el usuario regrese al navegador ya tenga internet
+      setTimeout(function() {
+        grantAccess('guest');
+      }, 800);
+    }
+
+    function connectEmail() {
+      const email = document.getElementById('emailInput').value.trim();
+      if (!email || !email.includes('@')) return alert('Ingresa un correo válido');
+      grantAccess('guest');
+    }
+
+    function grantAccess(user) {
+      showLoader();
+      document.location = CONFIG.loginUrl + '?username=' + user + '&password=' + user;
+    }
+
+    function visitWebsite() {
+      var url = CONFIG.redirectUrl || 'https://musicacampesina.com';
+      if (!url || url.trim() === '') url = 'https://musicacampesina.com';
+      var target = url.startsWith('http') ? url : 'https://' + url;
+
+      showLoader();
+      // Ya no intentamos loguear como "guest". Redirigimos directo.
+      // El dominio se agrega al Walled Garden al desplegar el portal.
+      window.location.href = target;
+    }
+
+    function buySelectedPlan() {
+      if (!selectedPlanId) return alert('Selecciona un plan primero');
+      const plan = CONFIG.plans.find(p => p.id === selectedPlanId);
+      const priceFormatted = (CONFIG.currencyCode === 'USD' || CONFIG.currencySymbol.includes(CONFIG.currencyCode)) ? `${CONFIG.currencySymbol}${plan.price}` : `${CONFIG.currencySymbol}${plan.price} ${CONFIG.currencyCode}`;
+      const msg = encodeURIComponent(`Hola! Me interesa comprar el plan "${plan.name}" por ${priceFormatted}`);
+      window.open(`https://wa.me/${CONFIG.whatsappNumber.replace(/[^0-9]/g, '')}?text=${msg}`, '_blank');
+    }
+
+    function autoLoginCheck() {
+    }
+
+    function showModal(id) { document.getElementById(id).classList.add('active'); }
+    function hideModal(id) { document.getElementById(id).classList.remove('active'); }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+
+</html>

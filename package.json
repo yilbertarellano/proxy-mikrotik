@@ -1,0 +1,15 @@
+{
+  "name": "mikrotik-proxy",
+  "version": "1.0.0",
+  "main": "mikrotik_proxy.js",
+  "scripts": {
+    "start": "node mikrotik_proxy.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.0",
+    "node-mndp": "^0.0.3",
+    "node-routeros": "^1.6.8",
+    "routeros-client": "^1.1.0"
+  }
+}
